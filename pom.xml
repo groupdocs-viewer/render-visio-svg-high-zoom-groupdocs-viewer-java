@@ -9,13 +9,13 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Render Visio Diagrams as SVG for High Zoom — GroupDocs Viewer for Java</name>
-    <description>Render Visio diagrams (VSDX) as scalable vector graphics (SVG) for high zoom using GroupDocs Viewer for Java.</description>
+    <name>GroupDocs Viewer Java Render Visio as SVG for High Zoom</name>
+    <description>Showcase project demonstrating rendering of a Visio diagram to HTML with embedded SVG for high zoom using GroupDocs Viewer.</description>
 
     <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <repositories>
@@ -30,7 +30,7 @@
         <dependency>
             <groupId>com.groupdocs</groupId>
             <artifactId>groupdocs-viewer</artifactId>
-            <version>26.12</version>
+            <version>26.9</version>
         </dependency>
     </dependencies>
 
@@ -39,10 +39,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.8.1</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -55,4 +55,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
