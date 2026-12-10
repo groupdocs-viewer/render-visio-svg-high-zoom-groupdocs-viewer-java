@@ -1,7 +1,7 @@
 # GroupDocs Viewer Java – Render Visio as SVG for High Zoom
 
 ## Overview
-This showcase project demonstrates how to use **GroupDocs Viewer** (Java) to render a Visio diagram (`.vsdx`) to HTML with embedded SVG resources. Vector SVG graphics keep diagram quality at any zoom level. It is a minimal, runnable Maven project that helps developers understand how to view Visio drawings without Microsoft Visio installed.
+This showcase project demonstrates how to use **GroupDocs Viewer** (Java) to render a Visio diagram (`.vsdx`) to HTML as **vector SVG** for high zoom. The key API call is `HtmlViewOptions.setForPrinting(true)`, which converts output pages to SVG so diagram quality stays sharp at any zoom level. It is a minimal, runnable Maven project that helps developers view Visio drawings without Microsoft Visio installed.
 
 ## Prerequisites
 - **Java Development Kit (JDK) 8** or higher
@@ -59,21 +59,22 @@ render-visio-svg-high-zoom-groupdocs-viewer-java/
 - The program loads the license (if present).
 - It checks `resources/input/sample.vsdx`. If the file is missing, execution stops with an error message.
 - An output directory `resources/output/` is created if it does not already exist.
-- The Visio diagram is rendered to HTML with embedded SVG resources.
+- `setForPrinting(true)` converts the Visio pages to vector SVG inside HTML.
 - HTML pages are written as `page_1.html`, `page_2.html`, and so on.
 - Console output informs you about the progress and any possible errors.
 
 ## Customization
-- **Use external resources** – replace `HtmlViewOptions.forEmbeddedResources(...)` with `HtmlViewOptions.forExternalResources(...)` to write SVG and other assets into separate files.
+- **Disable SVG/print optimization** – remove or set `options.setForPrinting(false)` for regular HTML output.
+- **Use external resources** – replace `HtmlViewOptions.forEmbeddedResources(...)` with `HtmlViewOptions.forExternalResources(...)` to write assets into separate files.
 - **Render to PDF or images** – use `PdfViewOptions`, `PngViewOptions`, or `JpgViewOptions` instead of HTML options.
 - **Render another diagram** – replace `resources/input/sample.vsdx` with another Visio file, or change `INPUT_FILE` in the source.
 - **Render a page range** – call `viewer.view(options, 1, 2)` to render the first two pages instead of the whole document.
 
 ## Notes
-- GroupDocs Viewer renders Visio to HTML with embedded SVG graphics, not standalone `.svg` files. Open the generated HTML in a browser to zoom without quality loss.
+- `setForPrinting(true)` is what turns Visio HTML pages into vector SVG (supported for diagram formats such as VSDX/VSD). Output is still `.html`, not standalone `.svg` files—open it in a browser to zoom without quality loss.
 - Supported Visio formats include VSDX, VSD, VSDM, VSSX, VSTX, VDX, and related stencil/template formats.
 - Ensure the `resources/input/` and `resources/output/` directories are at the same level as `pom.xml` as shown in the structure above.
-- Official docs: [Render Visio documents](https://docs.groupdocs.com/viewer/java/render-visio-documents/).
+- Official docs: [Optimize HTML for printing (SVG)](https://docs.groupdocs.com/viewer/java/how-to-optimize-output-html-for-printing/), [Render Visio documents](https://docs.groupdocs.com/viewer/java/render-visio-documents/).
 
 ---
 

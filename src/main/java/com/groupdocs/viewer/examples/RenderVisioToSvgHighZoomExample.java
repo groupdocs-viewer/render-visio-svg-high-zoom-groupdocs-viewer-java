@@ -11,11 +11,12 @@ import java.nio.file.Paths;
 
 
 /**
- * Demonstrates rendering a Visio diagram (VSDX) to HTML with embedded SVG resources for high zoom.
+ * Demonstrates rendering a Visio diagram (VSDX) to HTML as vector SVG for high zoom.
  * <p>
  * The example expects a Visio file (<code>sample.vsdx</code>) placed in the <code>resources/input/</code>
- * directory (project root). Rendered HTML pages with embedded SVG graphics are saved to
- * <code>resources/output/</code>. Vector SVG content keeps diagram quality at any zoom level.
+ * directory (project root). With {@link HtmlViewOptions#setForPrinting(boolean)} enabled, pages are
+ * converted to vector SVG and saved under <code>resources/output/</code>, so zooming in a browser
+ * does not pixelate shapes.
  * </p>
  */
 public class RenderVisioToSvgHighZoomExample {
@@ -51,11 +52,12 @@ public class RenderVisioToSvgHighZoomExample {
     }
 
     /**
-     * Renders the Visio diagram to HTML with embedded SVG resources.
+     * Renders the Visio diagram to HTML converted to vector SVG for high-quality zoom.
      * <p>
-     * Visio drawings are vector-based. Rendering with {@link HtmlViewOptions#forEmbeddedResources}
-     * produces HTML pages that embed SVG graphics, so zooming in a browser does not pixelate shapes.
-     * HTML pages are saved with the pattern <code>page_{index}.html</code> inside the output directory.
+     * {@link HtmlViewOptions#setForPrinting(boolean)} is the option that turns output pages into
+     * vector SVG (supported for Visio/diagram formats). Combined with
+     * {@link HtmlViewOptions#forEmbeddedResources}, each page is a self-contained HTML file.
+     * Pages are saved as <code>page_{index}.html</code> inside the output directory.
      * </p>
      */
     public static void renderVisioToSvgHighZoom() {
@@ -79,8 +81,9 @@ public class RenderVisioToSvgHighZoomExample {
         Path pageFilePathFormat = outDirPath.resolve("page_{0}.html");
 
         try (Viewer viewer = new Viewer(INPUT_FILE)) {
-            // Embedded resources keep SVG graphics inside each HTML page for resolution-independent zoom.
             HtmlViewOptions options = HtmlViewOptions.forEmbeddedResources(pageFilePathFormat);
+            // Convert HTML pages to vector SVG so Visio diagrams stay sharp at high zoom.
+            options.setForPrinting(true);
             viewer.view(options);
             System.out.println("Document rendered successfully. Output saved to: " + outDirPath.toAbsolutePath());
         } catch (Exception e) {
